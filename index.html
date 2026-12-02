@@ -1,634 +1,246 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Республика Каракалпакстан в годы независимости</title>
+<title>Leonardo da Vinci: Painter, Inventor, Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Lora:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --turq:#0077B6; --turq-d:#023E5E; --turq-l:#48CAE4;
-  --sand:#E9C46A; --sand-d:#C99A2E;
-  --char:#1E1E24; --char-2:#2A2A33;
-  --w:#fff;
-  --ease:cubic-bezier(.77,0,.18,1);
-  --ease-o:cubic-bezier(.16,1,.3,1);
-  --font:"Segoe UI","Inter","Helvetica Neue",Roboto,Arial,system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:var(--char);color:var(--w);font-family:var(--font);-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#app{position:fixed;inset:0;overflow:hidden;--fs:clamp(13px,min(1.12vw,2vh),18px)}
+:root{--paper:#e9dab5;--paper2:#d6bf8b;--ink:#35251a;--red:#9c3b25;--teal:#2d5a5c;--gold:#b78a35;--wall:#2a211b}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Lora,Georgia,serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.35;mix-blend-mode:multiply;
+background:radial-gradient(ellipse at center,transparent 55%,rgba(90,55,20,.45)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05}
+h1{font-size:clamp(3rem,9vw,7.5rem);letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:.4em}
+h3{font-size:1.5rem;color:var(--red)}
+p{max-width:62ch}
+.slide{position:absolute;inset:0;padding:7vh 7vw 11vh;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;
+opacity:0;visibility:hidden;transform:translateX(4%);transition:opacity .7s,transform .7s,visibility .7s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.dark{background:var(--wall);color:#eadcc0;background-image:radial-gradient(circle at 20% 0,rgba(255,235,190,.25),transparent 40%),radial-gradient(circle at 80% 0,rgba(255,235,190,.2),transparent 40%)}
+.slide.dark h2{color:#f0d79a}
+.lead{font-size:1.2rem;font-style:italic}
+.sub{color:var(--red);font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-style:italic}
 
-/* ---------- background ---------- */
-#bg{position:absolute;inset:0;background:var(--char);overflow:hidden}
-#bg i{position:absolute;border-radius:50%;filter:blur(90px);transition:transform 1.6s var(--ease)}
-#bg .b1{width:60vw;height:60vw;right:-15vw;top:-25vw;background:rgba(0,119,182,.5)}
-#bg .b2{width:50vw;height:50vw;left:-18vw;bottom:-28vw;background:rgba(233,196,106,.22)}
-#bg::after{content:"";position:absolute;inset:0;opacity:.07;
-  background-image:linear-gradient(135deg,#fff 25%,transparent 25%),linear-gradient(225deg,#fff 25%,transparent 25%),linear-gradient(315deg,#fff 25%,transparent 25%),linear-gradient(45deg,#fff 25%,transparent 25%);
-  background-size:36px 36px;background-position:-18px 0,-18px 0,0 0,0 0}
+/* title */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:center}
+.hero svg{width:100%;max-height:70vh;color:var(--ink)}
+.hero path,.hero circle,.hero rect{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.slide.on .hero path,.slide.on .hero circle,.slide.on .hero rect{animation:draw 3.2s ease forwards}
+.slide.on .hero rect{animation-delay:.6s}.slide.on .hero path{animation-delay:1.4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.rule{width:140px;height:4px;background:var(--red);margin:1.2rem 0;border-radius:2px}
 
-/* ---------- morphing photo frame ---------- */
-#frame{position:absolute;z-index:1;overflow:hidden;
-  background:linear-gradient(135deg,#0a5a8a 0%,#0B2F47 55%,#1E1E24 100%);
-  box-shadow:0 30px 80px rgba(0,0,0,.45);
-  transition:top 1.1s var(--ease),right 1.1s var(--ease),bottom 1.1s var(--ease),left 1.1s var(--ease),border-radius 1.1s var(--ease)}
-#frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);pointer-events:none;z-index:5}
-#frame.l-hero{top:0;right:0;bottom:0;left:0;border-radius:0}
-#frame.l-right{top:9vh;right:2.5vw;bottom:15vh;left:52vw;border-radius:30px}
-#frame.l-left{top:9vh;right:52vw;bottom:15vh;left:2.5vw;border-radius:30px}
-#frame.l-full{top:0;right:0;bottom:0;left:0;border-radius:0}
-.ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.16);
-  transition:opacity 1.1s ease,transform 1.1s ease}
-.ph.show{opacity:1;transform:scale(1.02);transition:opacity 1.1s ease,transform 12s cubic-bezier(.2,.6,.2,1)}
-.shade{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s ease;z-index:2}
-.shade.h{background:linear-gradient(90deg,rgba(10,14,22,.94) 0%,rgba(10,14,22,.72) 42%,rgba(2,62,94,.38) 100%)}
-.shade.c{background:linear-gradient(0deg,rgba(10,14,22,.55) 0%,transparent 35%)}
-.shade.f{background:linear-gradient(180deg,rgba(10,14,22,.82),rgba(10,14,22,.9))}
-#frame.l-hero .shade.h{opacity:1}
-#frame.l-right .shade.c,#frame.l-left .shade.c{opacity:1}
-#frame.l-full .shade.f{opacity:1}
-.noimg{position:absolute;inset:0;z-index:1;opacity:.5;
-  background:radial-gradient(circle at 70% 30%,rgba(233,196,106,.35),transparent 45%),
-  repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 14px,transparent 14px 28px)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.6rem 1.4rem;margin-top:1rem}
+.tl div{border-top:3px solid var(--teal);padding-top:.6rem;opacity:0;transform:translateY(14px)}
+.slide.on .tl div{opacity:1;transform:none;transition:all .6s calc(var(--i)*.12s + .3s)}
+.tl b{font-family:"Cormorant Garamond",serif;font-size:1.9rem;color:var(--red);display:block;line-height:1}
+.tl span{font-size:.95rem;display:block;margin-top:.3rem}
 
-/* ---------- photo thumbnails ---------- */
-#thumbs{position:absolute;z-index:21;display:flex;gap:6px;opacity:0;
-  transition:right 1.1s var(--ease),bottom 1.1s var(--ease),opacity .5s}
-#thumbs.l-hero,#thumbs.l-full{right:2.5vw;bottom:calc(2.2vh + 4px)}
-#thumbs.l-right{right:calc(2.5vw + 16px);bottom:calc(15vh + 16px)}
-#thumbs.l-left{right:calc(52vw + 16px);bottom:calc(15vh + 16px)}
-.tb{width:50px;height:34px;border-radius:9px;background-size:cover;background-position:center;border:2px solid rgba(255,255,255,.4);
-  opacity:.8;box-shadow:0 6px 18px rgba(0,0,0,.45);
-  transition:transform .4s var(--ease-o),opacity .3s,border-color .3s,width .6s var(--ease)}
-.tb:hover{transform:translateY(-3px);opacity:1}
-.tb.on{border-color:var(--sand);opacity:1;width:76px}
-@media (max-width:900px){
-  #thumbs.l-right,#thumbs.l-left{right:14px;bottom:calc(56vh + 14px)}
-  #thumbs.l-hero,#thumbs.l-full{display:none}
-}
+/* two column facts */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;margin-top:1rem}
+.cols p{font-size:1rem}
+.big{font-family:"Cormorant Garamond",serif;font-size:3.4rem;font-weight:700;color:var(--teal);line-height:1}
 
-/* ---------- chrome ---------- */
-#progress{position:absolute;z-index:20;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--turq-l),var(--sand));transition:width 1s var(--ease)}
-#brand{position:absolute;z-index:20;left:2.5vw;top:2.6vh;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;display:flex;align-items:center;gap:10px}
-#brand::before{content:"";width:10px;height:10px;background:var(--sand);transform:rotate(45deg);display:inline-block}
-#tools{position:absolute;z-index:20;right:2.5vw;top:1.8vh;display:flex;align-items:center;gap:8px}
-#counter{font-size:13px;letter-spacing:.14em;margin-right:6px;font-variant-numeric:tabular-nums}
-#counter b{color:var(--sand);font-size:16px}
-.tbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;
-  background:rgba(30,30,36,.45);backdrop-filter:blur(8px);transition:background .3s,transform .3s var(--ease-o),border-color .3s}
-.tbtn:hover{background:var(--sand);color:var(--char);border-color:var(--sand);transform:scale(1.08)}
-.tbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#cap{position:absolute;z-index:20;left:2.5vw;bottom:1.8vh;max-width:24vw;font-size:11px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
-#cap a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* gallery wall */
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1.4rem;margin:1rem 0}
+.frame{border:0;background:none;cursor:pointer;text-align:center;color:inherit;font:inherit}
+.frame i{display:block;aspect-ratio:3/4;border:9px solid var(--gold);outline:2px solid #6b4a14;box-shadow:0 10px 24px rgba(0,0,0,.6),inset 0 0 14px rgba(0,0,0,.5);transition:transform .3s}
+.frame:hover i,.frame:focus-visible i,.frame.sel i{transform:translateY(-8px) rotate(-1.5deg)}
+.frame:focus-visible{outline:2px solid #fff}
+.frame span{display:block;margin-top:.6rem;font-family:"Cormorant Garamond",serif;font-size:1.15rem;font-weight:700;color:#f0d79a;line-height:1.1}
+.panel{background:rgba(255,255,255,.07);border-left:4px solid var(--gold);padding:1rem 1.4rem;min-height:7.5rem;max-width:80ch}
+.panel h3{color:#f0d79a}
 
-/* ---------- dock ---------- */
-#dock{position:absolute;z-index:20;left:50%;bottom:2.2vh;transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:22px;
-  background:rgba(30,30,36,.6);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12)}
-.card{position:relative;flex:0 0 52px;height:52px;border-radius:14px;overflow:hidden;background:var(--char-2);
-  transition:flex-basis .9s var(--ease),box-shadow .5s,transform .4s var(--ease-o);text-align:left}
-.card:hover{transform:translateY(-3px)}
-.card .th{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;transition:opacity .6s,transform 1.2s var(--ease-o);
-  background-image:linear-gradient(135deg,var(--turq),var(--char))}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,22,.85),rgba(10,14,22,.1))}
-.card .n{position:absolute;left:10px;top:7px;z-index:2;font-size:11px;font-weight:700;color:var(--sand);letter-spacing:.1em}
-.card .t{position:absolute;left:10px;bottom:7px;right:8px;z-index:2;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .5s .2s,transform .6s var(--ease-o) .2s}
-.card.on{flex-basis:min(210px,32vw);box-shadow:0 0 0 2px var(--sand)}
-.card.on .th{opacity:1;transform:scale(1.08)}
-.card.on .t{opacity:1;transform:none}
+/* inventions */
+.inv{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:2.5rem;margin-top:.8rem}
+.list{display:flex;flex-direction:column;gap:.35rem}
+.list button{font:inherit;text-align:left;background:none;border:0;border-bottom:1px solid rgba(53,37,26,.3);padding:.4rem .2rem;cursor:pointer;color:var(--ink);font-size:1.05rem}
+.list button:hover{color:var(--red)}
+.list button.sel{color:var(--red);font-weight:500;padding-left:.8rem;border-bottom-color:var(--red);transition:padding .25s}
+.card{border:2px solid var(--ink);padding:1.4rem 1.6rem;background:rgba(255,248,225,.45);align-self:start}
+.card small{display:block;color:var(--teal);font-weight:500;margin-bottom:.3rem}
+.card em{display:block;margin-top:.8rem;border-top:1px dashed var(--ink);padding-top:.6rem}
 
-/* ---------- slides ---------- */
-.slide{position:absolute;inset:0;z-index:3;visibility:hidden;pointer-events:none}
-.slide.active,.slide.leaving{visibility:visible}
-.slide.active{pointer-events:auto}
-.rv{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .45s ease,transform .45s ease}
-.slide.active .rv{opacity:1;transform:none;transition:opacity .9s var(--ease-o) calc(.45s + var(--d,0s)),transform 1.1s var(--ease-o) calc(.45s + var(--d,0s))}
-.slide.leaving .rv{opacity:0;transform:translateX(-46px);transition:opacity .4s ease,transform .5s var(--ease)}
-.back .slide.leaving .rv{transform:translateX(46px)}
+/* mirror */
+.mirror{margin-top:1.5rem;border:0;background:var(--paper2);padding:1rem 1.4rem;font-family:"Cormorant Garamond",serif;font-size:clamp(1.5rem,3.4vw,2.6rem);font-style:italic;color:var(--ink);cursor:pointer;display:block;text-align:left;width:100%;max-width:640px}
+.mirror span{display:inline-block;transform:scaleX(-1);transition:transform .8s}
+.mirror.read span{transform:none}
 
-.panel{position:absolute;z-index:3;top:9vh;bottom:15vh;width:45.5vw;display:flex;flex-direction:column;justify-content:center;
-  padding:clamp(18px,3vh,42px) clamp(22px,2.6vw,48px);border-radius:30px;font-size:var(--fs);
-  background:rgba(30,30,36,.76);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.12);overflow:auto;
-  scrollbar-width:thin;scrollbar-color:var(--sand) transparent}
-.panel.left{left:2.5vw}
-.panel.right{right:2.5vw}
-.kick{display:flex;align-items:center;gap:14px;color:var(--sand);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.78em;margin-bottom:1.1em}
-.orn{display:inline-block;width:64px;height:12px;flex:none;
-  background-image:linear-gradient(135deg,var(--sand) 25%,transparent 25%),linear-gradient(225deg,var(--sand) 25%,transparent 25%),linear-gradient(315deg,var(--sand) 25%,transparent 25%),linear-gradient(45deg,var(--sand) 25%,transparent 25%);
-  background-size:12px 12px;background-position:-6px 0,-6px 0,0 0,0 0}
-h2{font-size:clamp(26px,min(3.5vw,6.2vh),58px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-bottom:.55em}
-h2 em,h1 em{font-style:normal;color:var(--sand)}
-.lead{font-size:1.12em;line-height:1.5;opacity:.92;margin-bottom:1.1em}
-.facts{list-style:none;display:grid;gap:.7em;margin-bottom:1.3em}
-.facts li{position:relative;padding-left:1.7em;line-height:1.42;opacity:.92}
-.facts li::before{content:"";position:absolute;left:.15em;top:.5em;width:.55em;height:.55em;background:var(--sand);transform:rotate(45deg)}
-.facts b{color:var(--sand);font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:auto}
-.stat{padding:.9em 1em;border-radius:18px;background:linear-gradient(160deg,rgba(0,119,182,.55),rgba(0,119,182,.18));border:1px solid rgba(72,202,228,.28)}
-.stat b{display:block;font-size:clamp(20px,min(2.3vw,4vh),38px);font-weight:800;line-height:1.05;color:var(--sand);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:.35em;font-size:.78em;line-height:1.3;opacity:.85}
-
-/* hero */
-.hero-copy{position:absolute;z-index:4;left:6vw;top:0;bottom:0;width:min(58vw,900px);display:flex;flex-direction:column;justify-content:center;font-size:var(--fs)}
-.hero-copy .kick{font-size:.82em}
-h1{font-size:clamp(34px,min(5.6vw,10vh),96px);line-height:1.02;font-weight:900;letter-spacing:-.03em;margin-bottom:.4em;text-wrap:balance}
-.hero-copy p.sub{font-size:1.3em;line-height:1.5;max-width:34em;opacity:.9;margin-bottom:1.8em}
-.cta{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;padding:.95em 1.7em;border-radius:999px;background:var(--sand);color:var(--char);font-weight:800;letter-spacing:.04em;
-  transition:transform .4s var(--ease-o),box-shadow .4s}
-.cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 40px rgba(233,196,106,.35)}
-.cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.hint{margin-top:1.6em;font-size:.82em;opacity:.6;letter-spacing:.06em}
-kbd{display:inline-block;padding:.1em .55em;border:1px solid rgba(255,255,255,.35);border-radius:6px;font-family:inherit;margin:0 .15em}
-.sun-wrap{position:absolute;z-index:3;right:5vw;top:50%;width:min(42vw,72vh);aspect-ratio:1;
-  transform:translateY(-50%) scale(.08) rotate(-140deg);opacity:0}
-.hero.active .sun-wrap{transform:translateY(-50%) scale(1) rotate(0);opacity:1;transition:transform 2s var(--ease-o) .2s,opacity 1s ease .2s}
-.hero.leaving .sun-wrap{transform:translateY(-50%) scale(2.6) rotate(40deg);opacity:0;transition:transform 1s var(--ease),opacity .9s ease}
-.sun-wrap svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 40px rgba(233,196,106,.45))}
-.rays{animation:spin 90s linear infinite;transform-box:view-box;transform-origin:50% 50%}
-.ring{transform-box:view-box;transform-origin:50% 50%}
-.r1{animation:spin 140s linear infinite reverse}
-.r2{animation:spin 60s linear infinite}
-.core{animation:breathe 5s ease-in-out infinite;transform-box:view-box;transform-origin:50% 50%}
-.pulse{position:absolute;inset:8%;border-radius:50%;border:2px solid var(--sand);opacity:0}
-.hero.active .pulse{animation:pulse 4s var(--ease-o) 1s infinite}
-.hero.active .pulse.p2{animation-delay:2.2s}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes breathe{50%{transform:scale(1.045)}}
-@keyframes pulse{from{transform:scale(.55);opacity:.8}to{transform:scale(1.7);opacity:0}}
-
-/* final slide */
-.final{position:absolute;z-index:3;inset:0;padding:9vh 4vw 15vh;display:grid;grid-template-columns:1fr 1.15fr;gap:2.4vw;font-size:var(--fs)}
-.final .col{display:flex;flex-direction:column;min-height:0}
-.final h2{margin-bottom:.35em}
-.tl{list-style:none;position:relative;padding-left:1.6em;margin-top:.6em;display:grid;gap:.62em;overflow:auto;scrollbar-width:none}
-.tl::before{content:"";position:absolute;left:.4em;top:.4em;bottom:.4em;width:2px;background:linear-gradient(var(--turq-l),var(--sand))}
-.tl li{position:relative;line-height:1.35}
-.tl li::before{content:"";position:absolute;left:-1.45em;top:.35em;width:.7em;height:.7em;border-radius:50%;background:var(--char);border:2px solid var(--sand)}
-.tl b{color:var(--sand);font-weight:800;margin-right:.55em;font-variant-numeric:tabular-nums}
-.goals{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
-.goal{padding:1.1em 1.2em;border-radius:22px;background:rgba(30,30,36,.72);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);
-  transition:transform .5s var(--ease-o),border-color .4s,background .4s}
-.goal:hover{transform:translateY(-4px);border-color:var(--sand);background:rgba(0,119,182,.35)}
-.goal .g{font-size:.78em;font-weight:800;color:var(--sand);letter-spacing:.14em;margin-bottom:.5em}
-.goal h3{font-size:1.28em;line-height:1.15;margin-bottom:.4em;font-weight:800}
-.goal p{font-size:.92em;line-height:1.4;opacity:.85}
-.strategy{grid-column:1/-1;margin-top:.2em;padding:.9em 1.2em;border-radius:18px;background:var(--sand);color:var(--char);font-weight:700;line-height:1.35}
-.thanks{margin-top:1em;font-size:1.05em;opacity:.8}
-
-/* ---------- responsive ---------- */
-@media (max-width:900px){
-  #frame.l-right,#frame.l-left{top:0;left:0;right:0;bottom:56vh;border-radius:0 0 28px 28px}
-  .panel{top:auto;bottom:84px;left:3vw!important;right:3vw!important;width:auto;max-height:52vh;justify-content:flex-start;--fs:13px}
-  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
-  .hero-copy{left:6vw;width:88vw;justify-content:flex-end;padding-bottom:16vh}
-  .sun-wrap{width:62vw;right:-6vw;top:22%}
-  h1{font-size:clamp(30px,9vw,52px)}
-  .final{grid-template-columns:1fr;overflow:auto;padding:8vh 4vw 96px}
-  .goals{grid-template-columns:1fr}
-  #cap,#brand{display:none}
-  .card{flex-basis:40px;height:44px}.card.on{flex-basis:140px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}
-}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:center;justify-content:center;gap:1rem;padding:.8rem}
+nav button{font:inherit;border:2px solid var(--ink);background:var(--paper);color:var(--ink);width:2.6rem;height:2.6rem;border-radius:50%;cursor:pointer;font-size:1.2rem}
+nav button:hover,nav button:focus-visible{background:var(--ink);color:var(--paper)}
+#dots{display:flex;gap:.5rem}
+#dots button{width:.8rem;height:.8rem;padding:0;background:transparent;border-width:2px}
+#dots button.on{background:var(--red);border-color:var(--red)}
+#count{min-width:3.2rem;text-align:center;font-size:.9rem}
+@media(max-width:760px){.hero,.inv{grid-template-columns:1fr}.hero svg{max-height:34vh}.slide{padding:5vh 6vw 12vh;justify-content:flex-start}#dots{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
-<div id="app">
-  <div id="bg"><i class="b1"></i><i class="b2"></i></div>
-  <div id="progress"></div>
-  <div id="brand">Каракалпакстан · 35 лет независимости</div>
-  <div id="tools">
-    <div id="counter"><b id="cNow">01</b> / <span id="cAll">06</span></div>
-    <button class="tbtn" id="bPrev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="tbtn" id="bNext" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="tbtn" id="bFull" aria-label="Полный экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+
+<main id="deck">
+
+<!-- 1 title -->
+<section class="slide on" aria-label="Title">
+  <div class="hero">
+    <div>
+      <p class="sub">1452 – 1519</p>
+      <h1>Leonardo<br>da Vinci</h1>
+      <div class="rule"></div>
+      <p class="lead">Painter, engineer, anatomist, and the most curious mind of the Renaissance.</p>
+    </div>
+    <svg viewBox="0 0 400 400" role="img" aria-label="Line drawing inspired by the Vitruvian Man: a figure inside a circle and a square" pathLength="1">
+      <circle cx="200" cy="205" r="170" pathLength="1"/>
+      <rect x="55" y="60" width="290" height="290" pathLength="1"/>
+      <circle cx="200" cy="92" r="24" pathLength="1"/>
+      <path pathLength="1" d="M200 116V235M200 140L70 170M200 140L330 170M200 150L90 100M200 150L310 100M200 235L150 340M200 235L250 340M200 235L120 320M200 235L280 320"/>
+    </svg>
   </div>
+</section>
 
-  <div id="frame" class="l-hero">
-    <div class="noimg"></div>
-    <div class="ph" id="phA"></div>
-    <div class="ph" id="phB"></div>
-    <div class="shade h"></div><div class="shade c"></div><div class="shade f"></div>
+<!-- 2 life -->
+<section class="slide" aria-label="Life">
+  <h2>A life in nine moves</h2>
+  <p class="lead">From a Tuscan village to a French chateau, Leonardo followed patrons, commissions, and his own questions.</p>
+  <div class="tl" id="tl"></div>
+</section>
+
+<!-- 3 person -->
+<section class="slide" aria-label="The person">
+  <h2>The man behind the notebooks</h2>
+  <div class="cols">
+    <div><h3>Born outside the rules</h3><p>Leonardo was the illegitimate son of a notary, Ser Piero, and a young woman named Caterina. Illegitimacy closed the door to the family profession and to university.</p></div>
+    <div><h3>“A man without letters”</h3><p>He had little formal schooling and no Latin, and he called himself an <i>omo sanza lettere</i>. He taught himself instead by observing, drawing, and experimenting.</p></div>
+    <div><h3>Left-handed and restless</h3><p>He wrote and drew with his left hand. He started far more projects than he finished: fewer than twenty paintings are firmly attributed to him.</p></div>
+    <div><h3>Everything connected</h3><p>To Leonardo, painting needed anatomy, anatomy needed mechanics, and mechanics needed the study of nature. He treated art and science as one subject.</p></div>
   </div>
+</section>
 
-  <!-- 1. ВВЕДЕНИЕ -->
-  <section class="slide hero" data-short="Старт" data-title="Республика Каракалпакстан в годы независимости">
-    <div class="sun-wrap" aria-hidden="true">
-      <div class="pulse"></div><div class="pulse p2"></div>
-      <svg viewBox="-110 -110 220 220" id="sunSvg">
-        <defs>
-          <radialGradient id="sg"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".55" stop-color="#E9C46A"/><stop offset="1" stop-color="#D9902B"/></radialGradient>
-        </defs>
-        <g class="ring r1"><circle r="106" fill="none" stroke="#E9C46A" stroke-width=".7" stroke-dasharray="1.5 5"/></g>
-        <g class="rays" id="rays"></g>
-        <g class="ring r2"><circle r="62" fill="none" stroke="#48CAE4" stroke-width=".8" stroke-dasharray="6 4"/></g>
-        <circle class="core" r="46" fill="url(#sg)"/>
-        <g id="petals" opacity=".5"></g>
-        <circle r="31" fill="none" stroke="#1E1E24" stroke-opacity=".3" stroke-width=".8"/>
-        <circle r="14" fill="#0077B6" fill-opacity=".85"/>
-      </svg>
-    </div>
-    <div class="hero-copy">
-      <div class="kick rv" style="--d:.1s"><i class="orn"></i><span>1991 — 2026 · 35 лет независимости</span></div>
-      <h1 class="rv" style="--d:.2s">Республика Каракалпакстан <em>в годы независимости</em></h1>
-      <p class="sub rv" style="--d:.35s">Государственность, экономика, судьба Арала и культурное наследие суверенной республики в составе Узбекистана.</p>
-      <button class="cta rv" style="--d:.5s" id="start">Начать <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <div class="hint rv" style="--d:.65s">Листайте: <kbd>→</kbd> / <kbd>Пробел</kbd> вперёд, <kbd>←</kbd> назад</div>
-    </div>
-  </section>
+<!-- 4 paintings -->
+<section class="slide dark" aria-label="Paintings">
+  <h2>The gallery</h2>
+  <p>Select a frame to learn more.</p>
+  <div class="frames" id="frames"></div>
+  <div class="panel" id="paneP" aria-live="polite"></div>
+</section>
 
-  <!-- 2. ГОСУДАРСТВО -->
-  <section class="slide" data-short="Государство" data-title="Государство и управление">
-    <div class="panel left rv">
-      <div class="kick rv" style="--d:.0s"><i class="orn"></i><span>01 · Государство и управление</span></div>
-      <h2 class="rv" style="--d:.08s">Суверенная республика <em>в составе Узбекистана</em></h2>
-      <p class="lead rv" style="--d:.16s">С 1992 года Каракалпакстан — суверенная республика в составе Республики Узбекистан: со своей конституцией, парламентом и правительством, а столицей стал город Нукус.</p>
-      <ul class="facts">
-        <li class="rv" style="--d:.24s"><b>Нукус</b> — столица; официально основан в 1932 г., сегодня более 300 тыс. жителей</li>
-        <li class="rv" style="--d:.3s"><b>Органы власти:</b> Жокаргы Кенес (парламент), Совет министров и местные органы самоуправления</li>
-        <li class="rv" style="--d:.36s"><b>Языки:</b> каракалпакский и узбекский — государственные языки республики</li>
-        <li class="rv" style="--d:.42s"><b>2023 г.:</b> новая Конституция Узбекистана закрепила статус Каракалпакстана как суверенной республики в составе страны</li>
-      </ul>
-      <div class="stats">
-        <div class="stat rv" style="--d:.5s"><b data-to="160" data-suf=" тыс.">0</b><span>км² — площадь республики</span></div>
-        <div class="stat rv" style="--d:.58s"><b data-to="2" data-pre="≈" data-suf=" млн">0</b><span>жителей</span></div>
-        <div class="stat rv" style="--d:.66s"><b data-to="16" data-raw="1">0</b><span>районов в составе республики</span></div>
-      </div>
-    </div>
-  </section>
+<!-- 5 inventions -->
+<section class="slide" aria-label="Inventions">
+  <h2>Inventions on paper</h2>
+  <p class="lead">Most of these machines stayed in his notebooks, but many have since been built and tested.</p>
+  <div class="inv">
+    <div class="list" id="invList"></div>
+    <div class="card" id="invCard" aria-live="polite"></div>
+  </div>
+</section>
 
-  <!-- 3. ЭКОНОМИКА -->
-  <section class="slide" data-short="Экономика" data-title="Экономика и Устюрт">
-    <div class="panel right rv">
-      <div class="kick rv" style="--d:.0s"><i class="orn"></i><span>02 · Экономика и Устюрт</span></div>
-      <h2 class="rv" style="--d:.08s">От сырья <em>к газохимии</em> и новым коридорам</h2>
-      <p class="lead rv" style="--d:.16s">Богатые недра Устюрта и дельта Амударьи стали основой индустриального и аграрного роста региона.</p>
-      <ul class="facts">
-        <li class="rv" style="--d:.24s"><b>Устюртский газохимический комплекс</b> близ Кунграда перерабатывает газ в полиэтилен и полипропилен; запущен в 2016 г.</li>
-        <li class="rv" style="--d:.3s"><b>Химия и добыча:</b> содовое производство в Кунграде, разработка минерально-сырьевой базы Устюрта</li>
-        <li class="rv" style="--d:.36s"><b>Агросектор:</b> хлопок, рис, овощеводство и животноводство в дельте Амударьи</li>
-        <li class="rv" style="--d:.42s"><b>Инфраструктура:</b> международный аэропорт Нукуса, автомагистрали и железная дорога Кунград — Бейнеу к границе с Казахстаном</li>
-      </ul>
-      <div class="stats">
-        <div class="stat rv" style="--d:.5s"><b data-to="2016" data-raw="1">0</b><span>год запуска Устюртского ГХК</span></div>
-        <div class="stat rv" style="--d:.58s"><b data-to="200" data-pre="≈" data-suf=" тыс.">0</b><span>км² — трансграничное плато Устюрт</span></div>
-        <div class="stat rv" style="--d:.66s"><b data-to="1972" data-raw="1">0</b><span>год открытия линии Кунград — Бейнеу</span></div>
-      </div>
-    </div>
-  </section>
+<!-- 6 science -->
+<section class="slide" aria-label="Science and notebooks">
+  <h2>Science and the notebooks</h2>
+  <div class="cols">
+    <div><h3>Anatomy</h3><p>By his own account he dissected more than ten human bodies. He drew the skull, spine, muscles, heart valves, and a child in the womb with a precision that was unmatched for decades.</p></div>
+    <div><h3>Water, air, earth</h3><p>He studied river currents, eddies, bird flight, fossils, and plant growth. He noticed fossil shells high in the mountains and questioned the story of a single great flood.</p></div>
+    <div><h3>The notebooks</h3><p><span class="big">~7,200</span> pages survive of an estimated 13,000. The Codex Atlanticus alone has 1,119 sheets, held in Milan. The 72-page Codex Leicester, about water, was bought by Bill Gates in 1994 for $30.8 million.</p></div>
+  </div>
+  <button class="mirror" id="mirror" aria-label="Mirror writing demo. Press to read it normally."><span>Leonardo da Vinci</span></button>
+  <p style="font-size:.9rem;margin-top:.5rem">He wrote most notes in mirror writing, from right to left. Press the strip to flip it.</p>
+</section>
 
-  <!-- 4. АРАЛ -->
-  <section class="slide" data-short="Арал" data-title="Аральское море и экология">
-    <div class="panel left rv">
-      <div class="kick rv" style="--d:.0s"><i class="orn"></i><span>03 · Арал и экология</span></div>
-      <h2 class="rv" style="--d:.08s">Зелёный щит <em>на дне Арала</em></h2>
-      <p class="lead rv" style="--d:.16s">Усыхание Арала стало крупнейшей экологической катастрофой региона. Сегодня республика отвечает на неё лесом, наукой и международным сотрудничеством.</p>
-      <ul class="facts">
-        <li class="rv" style="--d:.24s"><b>Саксаул, черкез, кандым</b> высаживаются на осушенном дне — это закрепляет пески и снижает солевые бури; по официальным данным, посадки охватили более 1 млн га</li>
-        <li class="rv" style="--d:.3s"><b>2018 г.:</b> создан Трастовый фонд ООН по человеческой безопасности для Приаралья</li>
-        <li class="rv" style="--d:.36s"><b>2021 г.:</b> Приаралье объявлено зоной экологических инноваций и технологий</li>
-        <li class="rv" style="--d:.42s"><b>Муйнак:</b> «Кладбище кораблей» — музей под открытым небом; здесь проходит фестиваль «Стихия»</li>
-      </ul>
-      <div class="stats">
-        <div class="stat rv" style="--d:.5s"><b data-to="68" data-suf=" тыс.">0</b><span>км² — площадь Арала до усыхания</span></div>
-        <div class="stat rv" style="--d:.58s"><b data-to="10" data-suf="%">0</b><span>от прежней площади к 2007 г.</span></div>
-        <div class="stat rv" style="--d:.66s"><b data-to="150" data-suf="+">0</b><span>км от Муйнака до воды</span></div>
-      </div>
-    </div>
-  </section>
+<!-- 7 legacy -->
+<section class="slide" aria-label="Legacy">
+  <h2>Legacy</h2>
+  <div class="cols">
+    <div><h3>Died in France</h3><p>Invited by King Francis I in 1516, he lived at Clos Lucé near Amboise and died on 2 May 1519, aged 67. The Mona Lisa stayed in France.</p></div>
+    <div><h3>Stolen in 1911</h3><p>Vincenzo Peruggia took the Mona Lisa from the Louvre in August 1911. It was recovered in 1913, and the theft made it the most famous painting in the world.</p></div>
+    <div><h3>$450 million</h3><p>Salvator Mundi sold at Christie’s in November 2017 for $450.3 million, still a record price for any artwork at auction.</p></div>
+    <div><h3>The “Renaissance man”</h3><p>His name became shorthand for a person who excels in both art and science.</p></div>
+  </div>
+</section>
 
-  <!-- 5. КУЛЬТУРА -->
-  <section class="slide" data-short="Культура" data-title="Культура и музей Савицкого">
-    <div class="panel right rv">
-      <div class="kick rv" style="--d:.0s"><i class="orn"></i><span>04 · Культура и наследие</span></div>
-      <h2 class="rv" style="--d:.08s">«Лувр в песках»: <em>музей Савицкого</em></h2>
-      <p class="lead rv" style="--d:.16s">Нукус известен всему миру благодаря коллекции, собранной художником и археологом Игорем Савицким среди пустыни.</p>
-      <ul class="facts">
-        <li class="rv" style="--d:.24s"><b>Музей основан в 1966 г.;</b> в 2003 г. открыто новое здание, в 2014 г. завершено расширение. Три раздела: изобразительное искусство, каракалпакское прикладное искусство, искусство Древнего Хорезма</li>
-        <li class="rv" style="--d:.3s"><b>Миздахкан:</b> некрополь и крепость Гяур-кала — поселение возникло в IV в. до н. э., культурный слой достигает 10 м</li>
-        <li class="rv" style="--d:.36s"><b>Хорезмские крепости</b> и зороастрийское наследие напоминают о древней государственности на Амударье</li>
-        <li class="rv" style="--d:.42s"><b>Живая традиция:</b> эпос «Едиге» и «Кырк кыз» («Сорок девушек»), дастаны, ремёсла и вышивка</li>
-      </ul>
-      <div class="stats">
-        <div class="stat rv" style="--d:.5s"><b data-to="1966" data-raw="1">0</b><span>год основания музея</span></div>
-        <div class="stat rv" style="--d:.58s"><b data-to="100" data-pre="≈" data-suf=" тыс.">0</b><span>предметов в коллекции</span></div>
-        <div class="stat rv" style="--d:.66s"><b>IV в. до н. э.</b><span>возраст Гяур-калы</span></div>
-      </div>
-    </div>
-  </section>
+<!-- 8 end -->
+<section class="slide" aria-label="Thank you">
+  <h1>Thank you</h1>
+  <div class="rule"></div>
+  <p class="lead">“Learning never exhausts the mind” is widely attributed to Leonardo, but its source in his notebooks is uncertain. Check any quote before you cite it.</p>
+  <p style="margin-top:1.2rem"><b>Good sources:</b> the Louvre, the Biblioteca Ambrosiana (Codex Atlanticus), the Royal Collection Trust (anatomical drawings), Encyclopaedia Britannica, and Walter Isaacson’s biography <i>Leonardo da Vinci</i> (2017).</p>
+</section>
 
-  <!-- 6. ИТОГИ -->
-  <section class="slide" data-short="Итоги" data-title="Итоги и перспективы">
-    <div class="final">
-      <div class="col">
-        <div class="kick rv" style="--d:.0s"><i class="orn"></i><span>05 · Итоги и перспективы</span></div>
-        <h2 class="rv" style="--d:.08s">Вехи <em>35 лет</em></h2>
-        <ul class="tl">
-          <li class="rv" style="--d:.16s"><b>1991</b>Независимость Узбекистана</li>
-          <li class="rv" style="--d:.22s"><b>1992</b>Каракалпакстан — суверенная республика в составе Узбекистана</li>
-          <li class="rv" style="--d:.28s"><b>1993</b>Принята Конституция Республики Каракалпакстан</li>
-          <li class="rv" style="--d:.34s"><b>2016</b>Запуск Устюртского газохимического комплекса</li>
-          <li class="rv" style="--d:.4s"><b>2018</b>Трастовый фонд ООН по человеческой безопасности для Приаралья</li>
-          <li class="rv" style="--d:.46s"><b>2021</b>Приаралье — зона экологических инноваций и технологий</li>
-          <li class="rv" style="--d:.52s"><b>2023</b>Новая Конституция Узбекистана; стратегия «Узбекистан — 2030»</li>
-        </ul>
-      </div>
-      <div class="col" style="justify-content:center">
-        <div class="goals">
-          <div class="goal rv" style="--d:.2s"><div class="g">01</div><h3>Зелёное Приаралье</h3><p>Расширение лесонасаждений, водосбережение, адаптация к климату.</p></div>
-          <div class="goal rv" style="--d:.28s"><div class="g">02</div><h3>Индустрия и экспорт</h3><p>Газохимия, переработка сырья, новые рабочие места.</p></div>
-          <div class="goal rv" style="--d:.36s"><div class="g">03</div><h3>Туризм и культура</h3><p>Муйнак, Устюрт, Миздахкан и музей Савицкого как маршруты мирового уровня.</p></div>
-          <div class="goal rv" style="--d:.44s"><div class="g">04</div><h3>Люди и регионы</h3><p>Образование, здравоохранение, дороги и качество жизни.</p></div>
-          <div class="strategy rv" style="--d:.52s">Ориентир развития — стратегия «Узбекистан — 2030»: устойчивый рост при сохранении природы и культурной самобытности Каракалпакстана.</div>
-        </div>
-        <p class="thanks rv" style="--d:.6s">Спасибо за внимание!</p>
-      </div>
-    </div>
-  </section>
+</main>
 
-  <div id="thumbs"></div>
-  <div id="cap"></div>
-  <nav id="dock" aria-label="Слайды"></nav>
-</div>
+<nav>
+  <button id="prev" aria-label="Previous slide">&#8592;</button>
+  <div id="dots"></div>
+  <span id="count"></span>
+  <button id="next" aria-label="Next slide">&#8594;</button>
+</nav>
 
 <script>
-(() => {
-  'use strict';
-  const app = document.getElementById('app');
-  const slides = [...document.querySelectorAll('.slide')];
-  const N = slides.length;
-  const frame = document.getElementById('frame');
-  const phs = [document.getElementById('phA'), document.getElementById('phB')];
-  const capEl = document.getElementById('cap');
-  const dock = document.getElementById('dock');
-  const progress = document.getElementById('progress');
-  const cNow = document.getElementById('cNow');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const LAYOUTS = ['l-hero', 'l-right', 'l-left', 'l-right', 'l-left', 'l-full'];
-  document.getElementById('cAll').textContent = String(N).padStart(2, '0');
+const life=[
+["1452","Born on 15 April near Vinci, in Tuscany."],
+["c. 1466","Apprenticed in Florence to the artist Andrea del Verrocchio."],
+["c. 1482","Moves to Milan to work for Duke Ludovico Sforza."],
+["1495–98","Paints The Last Supper on a refectory wall."],
+["1499","French troops take Milan. His giant clay horse model is destroyed."],
+["1500","Returns to Florence. Begins the Mona Lisa around 1503."],
+["1513","Moves to Rome under the patronage of Giuliano de’ Medici."],
+["1516","Invited to France by King Francis I."],
+["1519","Dies at Clos Lucé, near Amboise, on 2 May."]];
+document.getElementById("tl").innerHTML=life.map((e,i)=>`<div style="--i:${i}"><b>${e[0]}</b><span>${e[1]}</span></div>`).join("");
 
-  /* ---------- sun emblem ---------- */
-  (function buildSun() {
-    const rays = document.getElementById('rays');
-    let s = '';
-    for (let k = 0; k < 32; k++) {
-      const a = k * Math.PI * 2 / 32, long = k % 2 === 0;
-      const r0 = 62, r1 = long ? 98 : 84, w = long ? .075 : .06;
-      const p = (r, d) => (Math.cos(a + d) * r).toFixed(2) + ',' + (Math.sin(a + d) * r).toFixed(2);
-      s += `<polygon points="${p(r0, -w)} ${p(r1, 0)} ${p(r0, w)}" fill="${long ? '#E9C46A' : '#48CAE4'}" fill-opacity="${long ? 1 : .75}"/>`;
-    }
-    rays.innerHTML = s;
-    let pt = '';
-    for (let k = 0; k < 12; k++) {
-      pt += `<ellipse cx="0" cy="-30" rx="5" ry="12" fill="none" stroke="#1E1E24" stroke-width=".8" transform="rotate(${k * 30})"/>`;
-    }
-    document.getElementById('petals').innerHTML = pt;
-  })();
+const art=[
+["Mona Lisa","c. 1503–1519 · Louvre, Paris","Portrait of Lisa Gherardini, wife of a Florentine silk merchant. Leonardo kept it with him until he died. Soft, smoky shading (sfumato) gives the face its living look.","radial-gradient(circle at 50% 38%,#c9a06a 0 14%,#6d5a2c 15% 40%,#3d4a2f 70%)"],
+["The Last Supper","1495–1498 · Santa Maria delle Grazie, Milan","A wall painting of the moment Jesus says one apostle will betray him. Leonardo used an experimental technique instead of true fresco, so it began to flake within his lifetime.","linear-gradient(#5a3a22 0 30%,#c9a45c 30% 70%,#4a2f1c 70%)"],
+["Lady with an Ermine","c. 1489–1491 · Czartoryski Museum, Kraków","Portrait of Cecilia Gallerani, a young woman at the Milan court. The ermine in her arms was a symbol linked to Ludovico Sforza.","linear-gradient(135deg,#1c1c1c 0 45%,#8a5a3a 46% 70%,#e6d8b8 71%)"],
+["Vitruvian Man","c. 1490 · Gallerie dell’Accademia, Venice","A pen-and-ink study of ideal human proportions after the Roman architect Vitruvius. It is rarely displayed because it is so fragile.","radial-gradient(circle,transparent 0 44%,#35251a 45% 47%,#e0cb97 48%)"],
+["Virgin of the Rocks","1483–1486 · Louvre, Paris","He painted two versions: this one and a later one in the National Gallery, London. The grotto shows his interest in geology and plants.","linear-gradient(#2b4a4a,#1c2e2e 60%,#8a6a45 61%)"],
+["Salvator Mundi","c. 1500 · private collection","Christ holding a crystal orb. Its attribution was debated for years. It sold in 2017 for $450.3 million.","radial-gradient(circle at 50% 55%,#b9a77c 0 10%,#4a3523 40%,#171310 75%)"],
+["The Annunciation","c. 1472–1476 · Uffizi, Florence","One of his earliest large paintings, made while he was still in Verrocchio’s workshop.","linear-gradient(#8aa6a0 0 40%,#7a8a4a 41% 70%,#9a6a3a 71%)"],
+["Saint John the Baptist","c. 1513–1516 · Louvre, Paris","One of his last paintings. The figure emerges from darkness with a raised finger and a famous half-smile.","radial-gradient(circle at 40% 40%,#caa070 0 18%,#2a1d12 55%)"]];
+const fr=document.getElementById("frames"),pp=document.getElementById("paneP");
+fr.innerHTML=art.map((a,i)=>`<button class="frame" data-i="${i}"><i style="background:${a[3]}"></i><span>${a[0]}</span></button>`).join("");
+function showArt(i){[...fr.children].forEach((b,j)=>b.classList.toggle("sel",i===j));const a=art[i];pp.innerHTML=`<h3>${a[0]}</h3><small>${a[1]}</small><p>${a[2]}</p>`}
+fr.onclick=e=>{const b=e.target.closest(".frame");if(b)showArt(+b.dataset.i)};showArt(0);
 
-  /* ---------- photos (Wikimedia Commons) ---------- */
-  const API = 'https://commons.wikimedia.org/w/api.php';
-  const KEY = 'kk_img_v2_';
-  const MAXP = 5;
-  const PHOTOS = [
-    { q: ['Karakalpakstan landscape', 'Amu Darya delta Karakalpakstan', 'Aral Sea Karakalpakstan', 'Karakalpakstan desert'] },
-    { q: ['Nukus city', 'Nukus Karakalpakstan', 'Nukus street', 'Karakalpakstan parliament Nukus', 'Nukus Amu Darya'] },
-    { q: ['Ustyurt plateau', 'Ustyurt chink', 'Kungrad Karakalpakstan', 'Ustyurt desert', 'Kungrad'] },
-    { q: ['Moynaq ship graveyard', 'Muynak ships Aral Sea', 'Aralkum desert', 'Moynaq', 'Aral Sea ship'] },
-    { q: ['Savitsky Museum Nukus', 'Nukus Museum of Art', 'Mizdakhan necropolis', 'Gyaur-Kala Karakalpakstan'], f: ['Ancient_Complex_Mizdahkan,_Karakalpakstan.jpg'] },
-    { q: ['Khorezm fortress Karakalpakstan', 'Ayaz-Kala', 'Toprak-Kala', 'Karakalpakstan'] }
-  ];
-  const imgs = Array.from({ length: N }, () => []);
-  const idx = new Array(N).fill(0);
-  const thumbs = document.getElementById('thumbs');
-  let layer = 0, cur = -1, timer = null;
+const inv=[
+["Flying machine (ornithopter)","c. 1485–1490 · Manuscript B","A glider with beating wings powered by the pilot’s arms and legs. He studied bird flight for years.","Human muscle power is far too weak for flapping flight, but the study of wing shapes was well ahead of its time."],
+["Aerial screw","c. 1487 · Manuscript B","A spiral of linen meant to bore into the air and lift itself, often called an early idea for the helicopter.","A true helicopter needs an engine, which did not exist yet."],
+["Parachute","c. 1485 · Codex Atlanticus","A pyramid-shaped canopy of linen stretched on a wooden frame.","In 2000 Adrian Nicholas built and jumped with one. It worked, as the notebook promised."],
+["Armored vehicle","c. 1487","A round, shielded carriage with cannons all around, moved by men turning cranks inside.","The cranks were set to turn against each other, so it could not move. Some historians think this was a deliberate flaw."],
+["Self-propelled cart","c. 1478 · Codex Atlanticus","A spring-powered cart with programmable steering, sometimes called an early robot.","A working model was built in Florence in 2004."],
+["Robot knight","c. 1495","A suit of armor with cables and gears that could sit up, move its arms, and open its visor.","Engineers have built working versions from his drawings."],
+["Diving apparatus","c. 1500","A leather suit and air tube linked to a floating bag for underwater work.","He reportedly kept a more dangerous design secret because he feared it would be used for murder at sea."],
+["Self-supporting bridge","c. 1485","A portable bridge held together by its own weight and friction, with no nails or rope.","A scaled version was built in Norway in 2001."],
+["Giant crossbow","c. 1485","A huge siege weapon on wheels that could be loaded by a crank and a rack.","It shows his work as a military engineer for Ludovico Sforza."],
+["Ideal city","c. 1485–1490 · Manuscript B","A plan with multi-level streets, canals, and separate paths for people and goods, drawn after plague hit Milan.","His thinking on sanitation and traffic was far ahead of his time."],
+["Measuring tools","various","Designs for an odometer, an anemometer to measure wind, and a hygrometer to measure humidity.","These instruments later became standard in weather science."]];
+const il=document.getElementById("invList"),ic=document.getElementById("invCard");
+il.innerHTML=inv.map((a,i)=>`<button data-i="${i}">${a[0]}</button>`).join("");
+function showInv(i){[...il.children].forEach((b,j)=>b.classList.toggle("sel",i===j));const a=inv[i];ic.innerHTML=`<h3>${a[0]}</h3><small>${a[1]}</small><p>${a[2]}</p><em>${a[3]}</em>`}
+il.onclick=e=>{const b=e.target.closest("button");if(b)showInv(+b.dataset.i)};showInv(0);
 
-  function load(url) {
-    return new Promise(res => {
-      const im = new Image();
-      const t = setTimeout(() => res(false), 12000);
-      im.onload = () => { clearTimeout(t); res(true); };
-      im.onerror = () => { clearTimeout(t); res(false); };
-      im.src = url;
-    });
-  }
-  async function search(q, push, need) {
-    const u = API + '?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch=' +
-      encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1400';
-    const ctrl = new AbortController();
-    const to = setTimeout(() => ctrl.abort(), 10000);
-    const r = await fetch(u, { signal: ctrl.signal });
-    clearTimeout(to);
-    const j = await r.json();
-    const pages = Object.values((j.query || {}).pages || {}).sort((a, b) => a.index - b.index);
-    const BAD = /(map|flag|coat|logo|icon|locator|emblem|diagram|scheme|chart|stamp|banknote|coin|poster)/i;
-    let got = 0, tried = 0;
-    for (const p of pages) {
-      const ii = (p.imageinfo || [])[0];
-      if (!ii || ii.mime !== 'image/jpeg' || ii.width < 1200 || ii.width < ii.height * 1.1 || BAD.test(p.title)) continue;
-      if (++tried > 10) break;
-      if (await load(ii.thumburl)) {
-        const ok = push({ url: ii.thumburl, title: p.title.replace(/^File:/, '').replace(/\.[a-z]+$/i, '').replace(/_/g, ' '), page: ii.descriptionurl });
-        if (ok && ++got >= need) break;
-      }
-    }
-  }
-  async function resolve(i) {
-    const cfg = PHOTOS[i];
-    const seen = new Set(), out = [];
-    const push = info => {
-      if (seen.has(info.title)) return false;
-      seen.add(info.title); out.push(info); add(i, info);
-      try { localStorage.setItem(KEY + i, JSON.stringify(out)); } catch (e) {}
-      return true;
-    };
-    try {
-      const c = JSON.parse(localStorage.getItem(KEY + i) || 'null');
-      if (Array.isArray(c) && c.length) {
-        const ok = await Promise.all(c.map(x => load(x.url)));
-        c.forEach((x, k) => { if (ok[k]) push(x); });
-        if (out.length >= 3) return;
-      }
-    } catch (e) {}
-    const reserve = (cfg.f || []).length;
-    for (const q of cfg.q) {
-      const need = MAXP - reserve - out.length;
-      if (need <= 0) break;
-      try { await search(q, push, need); } catch (e) {}
-    }
-    for (const f of (cfg.f || [])) {
-      const url = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=1400';
-      if (await load(url)) push({ url, title: f.replace(/\.[a-z]+$/i, '').replace(/_/g, ' '), page: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f) });
-    }
-  }
-  function add(i, info) {
-    imgs[i].push(info);
-    if (imgs[i].length === 1) {
-      cards[i].querySelector('.th').style.backgroundImage = 'url("' + info.url + '")';
-      if (cur === i) showPhoto(i, 0);
-    }
-    if (cur === i) renderThumbs();
-  }
+const m=document.getElementById("mirror");m.onclick=()=>m.classList.toggle("read");
 
-  function showPhoto(i, k) {
-    const info = imgs[i][k];
-    if (!info) {
-      phs.forEach(p => p.classList.remove('show'));
-      capEl.textContent = '';
-      return;
-    }
-    idx[i] = k;
-    const next = phs[layer ^ 1];
-    next.style.backgroundImage = 'url("' + info.url + '")';
-    next.classList.add('show');
-    phs[layer].classList.remove('show');
-    layer ^= 1;
-    capEl.textContent = '';
-    const a = document.createElement('a');
-    a.href = info.page; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = info.title;
-    capEl.append('Фото: Wikimedia Commons — ', a);
-    thumbs.querySelectorAll('.tb').forEach((b, j) => b.classList.toggle('on', j === k));
-  }
-  function renderThumbs() {
-    thumbs.textContent = '';
-    const list = imgs[cur] || [];
-    const show = list.length > 1;
-    thumbs.style.opacity = show ? 1 : 0;
-    thumbs.style.pointerEvents = show ? 'auto' : 'none';
-    if (!show) return;
-    list.forEach((info, k) => {
-      const b = document.createElement('button');
-      b.className = 'tb' + (k === idx[cur] ? ' on' : '');
-      b.style.backgroundImage = 'url("' + info.url + '")';
-      b.setAttribute('aria-label', 'Фото ' + (k + 1));
-      b.title = info.title;
-      b.addEventListener('click', () => { showPhoto(cur, k); schedule(); });
-      thumbs.appendChild(b);
-    });
-  }
-  function schedule() {
-    clearInterval(timer);
-    timer = setInterval(() => {
-      const l = imgs[cur];
-      if (l && l.length > 1 && !document.hidden) showPhoto(cur, (idx[cur] + 1) % l.length);
-    }, 6500);
-  }
-
-  /* ---------- dock ---------- */
-  const cards = slides.map((s, i) => {
-    const b = document.createElement('button');
-    b.className = 'card';
-    b.setAttribute('aria-label', s.dataset.title);
-    b.innerHTML = '<div class="th"></div><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="t"></span>';
-    b.querySelector('.t').textContent = s.dataset.short;
-    b.addEventListener('click', () => go(i));
-    dock.appendChild(b);
-    return b;
-  });
-
-  /* ---------- counters ---------- */
-  function countUp(slide) {
-    slide.querySelectorAll('[data-to]').forEach(el => {
-      const to = +el.dataset.to, pre = el.dataset.pre || '', suf = el.dataset.suf || '', raw = el.dataset.raw;
-      const fmt = v => pre + (raw ? String(Math.round(v)) : Math.round(v).toLocaleString('ru-RU')) + suf;
-      cancelAnimationFrame(el._raf);
-      if (reduce) { el.textContent = fmt(to); return; }
-      const t0 = performance.now() + 700, dur = 1500;
-      const from = raw ? Math.max(0, to - 60) : 0;
-      el.textContent = fmt(from);
-      const step = t => {
-        const p = Math.min(1, Math.max(0, (t - t0) / dur));
-        const e = 1 - Math.pow(1 - p, 4);
-        el.textContent = fmt(from + (to - from) * e);
-        if (p < 1) el._raf = requestAnimationFrame(step);
-      };
-      el._raf = requestAnimationFrame(step);
-    });
-  }
-
-  /* ---------- navigation ---------- */
-  function go(n) {
-    n = Math.max(0, Math.min(N - 1, n));
-    if (n === cur) return;
-    const old = cur;
-    cur = n;
-    app.classList.toggle('back', old > -1 && n < old);
-    if (old > -1) {
-      const o = slides[old];
-      clearTimeout(o._t);
-      o.classList.remove('active');
-      o.classList.add('leaving');
-      o._t = setTimeout(() => o.classList.remove('leaving'), 900);
-    }
-    const s = slides[n];
-    clearTimeout(s._t);
-    s.classList.remove('leaving');
-    void s.offsetWidth;
-    s.classList.add('active');
-    countUp(s);
-
-    LAYOUTS.forEach(l => { frame.classList.remove(l); thumbs.classList.remove(l); });
-    frame.classList.add(LAYOUTS[n]);
-    thumbs.classList.add(LAYOUTS[n]);
-    idx[n] = 0;
-    showPhoto(n, 0);
-    renderThumbs();
-    schedule();
-
-    cards.forEach((c, i) => c.classList.toggle('on', i === n));
-    cNow.textContent = String(n + 1).padStart(2, '0');
-    progress.style.width = ((n + 1) / N * 100) + '%';
-    const bg = document.getElementById('bg');
-    bg.children[0].style.transform = 'translate(' + (-n * 5) + 'vw,' + (n * 4) + 'vh)';
-    bg.children[1].style.transform = 'translate(' + (n * 7) + 'vw,' + (-n * 5) + 'vh)';
-    document.title = s.dataset.title + ' — Каракалпакстан';
-    try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) {}
-  }
-  const next = () => go(cur + 1), prev = () => go(cur - 1);
-
-  document.getElementById('bNext').addEventListener('click', next);
-  document.getElementById('bPrev').addEventListener('click', prev);
-  document.getElementById('start').addEventListener('click', next);
-  document.getElementById('bFull').addEventListener('click', () => {
-    try {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else document.documentElement.requestFullscreen();
-    } catch (e) {}
-  });
-
-  addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    switch (e.key) {
-      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
-        e.preventDefault(); next(); break;
-      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
-        e.preventDefault(); prev(); break;
-      case 'Home': e.preventDefault(); go(0); break;
-      case 'End': e.preventDefault(); go(N - 1); break;
-      case 'f': case 'F': document.getElementById('bFull').click(); break;
-      default:
-        if (/^[1-9]$/.test(e.key) && +e.key <= N) go(+e.key - 1);
-    }
-  });
-
-  let tx = 0, ty = 0;
-  addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, { passive: true });
-  addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) (dx < 0 ? next : prev)();
-  }, { passive: true });
-
-  /* ---------- init ---------- */
-  PHOTOS.forEach((_, i) => resolve(i));
-
-  const start = Math.max(0, Math.min(N - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
-  setTimeout(() => go(start), 120);
-  addEventListener('hashchange', () => {
-    const h = (parseInt(location.hash.slice(1), 10) || 1) - 1;
-    if (h !== cur) go(h);
-  });
-})();
+const slides=[...document.querySelectorAll(".slide")],dots=document.getElementById("dots"),cnt=document.getElementById("count");
+let cur=0;
+slides.forEach((s,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Go to slide "+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+function go(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle("on",i===cur);s.scrollTop=0});
+[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cur));cnt.textContent=(cur+1)+" / "+slides.length;history.replaceState(null,"","#"+(cur+1))}
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(cur+1)}
+else if(["ArrowLeft","PageUp"].includes(e.key))go(cur-1);
+else if(e.key==="f")document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()});
+let x0=null;addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener("touchend",e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(cur+(d<0?1:-1));x0=null});
+go((parseInt(location.hash.slice(1))||1)-1);
 </script>
 </body>
 </html>
